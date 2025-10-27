@@ -1,0 +1,211 @@
+* {
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    background-image: url("/Images/mainBackground.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+}
+
+nav {
+    background-color: rgba(0, 0, 0, 0.71);
+    backdrop-filter: blur(10px);
+    color: white;
+    height: 4rem;
+    display: flex;                     /*content are in one line*/
+    align-items: center;               /*vertically centre*/
+    justify-content: space-between;    /*space between h2 & ul*/
+    padding: 0 4rem;
+    position: sticky;                  /*fixed position of navbar*/
+    top: 0;                            /*fixed on top during scrolling*/
+    z-index: 2;                        /*decide which box will be on top*/     
+}
+
+.nav-option {
+    display: flex;
+}
+
+ul li {
+    margin-left: 20px;
+    list-style: none;                  /*remove bullet points*/       
+}
+
+ul li a {
+    color: white;
+    text-decoration: none;             /*remove underline*/
+    transition: 0.3s;                  /*delay in changes*/
+}
+
+ul li a:hover {
+    color: aqua;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;            /*horizontally centre*/
+    align-items: center;                /*vertically centre*/
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    position: relative;                 /*occupy space after move from it's position*/
+    border: 1.5px solid white;
+}
+.container::before{
+    content: "";
+    position: absolute;                 /*another element occupy space when any element move from it's position*/
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.274);
+}
+
+.card {
+    color: white;
+    background-color: rgba(255, 255, 255, 0.102);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.135);
+    padding: 40px;
+    max-width: 700px;
+    text-align: center;
+    border-radius: 1rem;
+    box-shadow: 10px 10px 10px black;
+}
+
+.card h1 {
+    font-size: 40px;
+    padding: 20px;
+}
+
+.card p {
+    font: 18px;
+    line-height: 1.8rem;                /*space between lines*/
+}
+
+.icon{
+   font-size: 1.5rem;
+   display: none !important;            /*icon hidden*/
+   color: blue;
+}
+
+@media (max-width: 800px) {             /*for responsive webpage*/
+   .card{
+      width: 300px;
+   }
+}
+
+@media (max-width: 636px) {
+   nav ul{
+      display: none !important;
+   }
+
+   .icon{
+      font-size: 1.5rem;
+      display: flex !important;
+   }
+ }
+
+@media (max-width: 466px) {
+   .card{
+      width: 200px;
+      padding: 45px;
+   }
+}
+
+@media (max-width: 317px) {
+   nav h2{
+      font-size: 1.3rem;
+   }
+}
+
+@media (max-width: 312px) {
+  .card {
+    width: 200px;
+    padding: 20px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+   }
+}
+
+@media (max-width: 262px) {
+  .card{
+    width: 90%;
+    padding: 1rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+footer{
+    color: white;
+    text-align: center;
+    padding: 28px;
+    backdrop-filter: blur(10px);
+    background-color: rgba(0, 0, 0, 0.411);
+}
+
+.offers-card{
+    min-height: 550px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;             /*all content are arrange in column*/
+}
+
+.card2{
+    width: 30%;
+    padding: 1.5rem;
+    min-height: 150px;
+    margin: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.301);
+    transition: 0.2s;
+}
+
+.card2:hover{
+    transform: scale(1.02);             /*automatic zoom after hover */
+}
+
+.card2-container{
+    display: flex;
+    flex-direction: row;                /*all content are arrange in row*/
+    flex-wrap: wrap;                    /*content move to next line according to space*/
+    justify-content: center;
+    align-items: center;
+}
+
+.card:hover{
+    border: 1.5px solid aqua;
+    transform: translateY(-15px);       /*box move upper side while hover*/
+    transition: transform 0.4s ease;
+}
+
+@media (max-width: 800px) {
+    .card2{
+        width: 90%;        /* full width ke aas-paas */
+        max-width: 600px;
+        padding: 40px;
+    }
+
+    .card2{
+        width: 80%;
+        margin: 1rem auto;
+    }
+
+    .offers-card{
+        min-height: auto;
+        height: auto;
+        padding: 20px 0;
+    }
+}
